@@ -1,0 +1,13 @@
+pandas
+numpy
+scipy
+matplotlib
+yfinance
+pyyaml
+pyarrow
+pytest
+fastapi==0.115.*
+uvicorn[standard]
+pydantic>=2.7,<3
+httpx
+python-dotenv

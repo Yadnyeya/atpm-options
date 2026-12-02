@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+.omc/
+data/processed/
+.env
+node_modules/
+frontend/dist/
+data/polygon/

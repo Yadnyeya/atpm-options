@@ -1,0 +1,24 @@
+{
+ "ticker": "AAPL",
+ "status": "OK",
+ "resultsCount": 2,
+ "results": [
+  {
+   "t": 1704171600000,
+   "o": 187.15,
+   "h": 188.44,
+   "l": 183.89,
+   "c": 185.64,
+   "v": 82488700
+  },
+  {
+   "t": 1704258000000,
+   "o": 184.22,
+   "h": 185.88,
+   "l": 183.43,
+   "c": 184.25,
+   "v": 58414500
+  }
+ ],
+ "next_url": "https://api.massive.com/v2/aggs/ticker/AAPL/range/1/day/cursor-page-2"
+}

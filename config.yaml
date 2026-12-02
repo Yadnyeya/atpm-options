@@ -1,0 +1,55 @@
+# Every assumption of the project lives here (handoff section 5).
+# Each value is a sensitivity knob: change it here, never inside the code.
+
+data:
+  class_file: data/raw/USATECH.IDXUSD_1h_2020-07-01_to_2025-06-30_UTC.csv
+  # Fingerprint of the untouched class file. A test fails if the file ever changes.
+  class_file_sha256: 8d8d962ecae2baf889c74bfe43a92ca2b0b60a77d7babc2107d98683d5e05060
+  session_timezone: America/New_York   # daily close = 16:00 New York time
+  # Hour at which the closing bar ENDS. The file stamps each bar with its OPEN
+  # time, so the closing bar is the one stamped 15:00 New York, not 16:00.
+  daily_close_hour: 16
+  # The CFD pauses 17:00-18:00 New York every day and reopens at 18:00 (also
+  # on Sunday). A gap that crosses this pause is a normal closure.
+  session_open_hour: 18
+  # Days when the cash market closed at 13:00 New York (day after Thanksgiving,
+  # Christmas Eve, 3 July). The hourly bars cannot reveal these on their own,
+  # so they are listed here. On these days the close is the bar ending 13:00.
+  early_close_hour: 13
+  early_close_dates: ["2020-11-27", "2020-12-24", "2021-11-26", "2022-11-25",
+                      "2023-07-03", "2023-11-24", "2024-07-03", "2024-11-29",
+                      "2024-12-24"]
+  # A FRED value may be carried forward at most this many calendar days
+  # (largest gap seen: 3, a bond-market holiday on a Monday). Longer = error.
+  fred_max_stale_days: 5
+  # Hourly returns beyond this many robust standard deviations are listed in
+  # the quality report (kept, never deleted).
+  extreme_return_sigmas: 8
+  # A bar whose open is further than this many basis points from the previous
+  # bar's close (no closure in between) is listed in the quality report.
+  open_jump_bp: 10
+  fred_series:
+    implied_vol: VXNCLS      # VXN daily close, vol points (25 = 25%)
+    rate: DGS3MO             # 3-month T-bill, percent per year
+    comparison_vol: VIXCLS   # chart only, never a signal
+  chain_symbols: ["^NDX", "QQQ"]   # NDX matches our index; QQQ is more liquid
+  chain_target_days: [7, 30, 60]
+
+sample:
+  in_sample: ["2020-07-01", "2023-12-31"]
+  out_of_sample: ["2024-01-01", "2025-06-30"]   # run once with frozen parameters
+
+# Stress defaults (D106): the major crashes since 2000, peak to trough close. Spot move = Nasdaq-100 (FRED NASDAQ100),
+# vol move = VXN (VIXCLS before VXN starts on 2001-02-02), both measured from the data, never typed in.
+stress:
+  crashes:
+    - {name: "Dot-com crash",           start: "2000-03-10", end: "2002-10-09"}
+    - {name: "9/11 reopening",          start: "2001-09-10", end: "2001-09-21"}
+    - {name: "Global financial crisis", start: "2008-09-12", end: "2008-11-20"}
+    - {name: "2011 US downgrade",       start: "2011-07-22", end: "2011-08-08"}
+    - {name: "Aug 2015 China selloff",  start: "2015-08-17", end: "2015-08-24"}
+    - {name: "Feb 2018 Volmageddon",    start: "2018-01-26", end: "2018-02-08"}
+    - {name: "Q4 2018 selloff",         start: "2018-10-01", end: "2018-12-24"}
+    - {name: "COVID crash",             start: "2020-02-19", end: "2020-03-16"}
+    - {name: "2022 bear",               start: "2022-01-03", end: "2022-12-28"}
+    - {name: "Apr 2025 tariff selloff", start: "2025-04-02", end: "2025-04-08"}

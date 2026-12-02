@@ -1,0 +1,35 @@
+{
+ "status": "OK",
+ "results": [
+  {
+   "ticker": "AAPL",
+   "cash_amount": 0.25,
+   "ex_dividend_date": "2024-08-12",
+   "frequency": 4
+  },
+  {
+   "ticker": "AAPL",
+   "cash_amount": 0.25,
+   "ex_dividend_date": "2024-05-10",
+   "frequency": 4
+  },
+  {
+   "ticker": "AAPL",
+   "cash_amount": 0.24,
+   "ex_dividend_date": "2024-02-09",
+   "frequency": 4
+  },
+  {
+   "ticker": "AAPL",
+   "cash_amount": 0.24,
+   "ex_dividend_date": "2023-11-10",
+   "frequency": 4
+  },
+  {
+   "ticker": "AAPL",
+   "cash_amount": 0.24,
+   "ex_dividend_date": "2023-08-11",
+   "frequency": 4
+  }
+ ]
+}
